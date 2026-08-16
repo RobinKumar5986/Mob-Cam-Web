@@ -2,7 +2,7 @@
 
 Landing page for **Mob Cam** — hosted on GitHub Pages from this repository's root.
 
-Live copy: `https://<your-username>.github.io/Mob-Cam-Web/` (or a custom domain, once set up).
+Live copy: `https://RobinKumar5986.github.io/Mob-Cam-Web/` (or a custom domain, once set up).
 
 ## What's here
 

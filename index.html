@@ -205,16 +205,20 @@
           <p class="download-note">Needs OBS Studio's virtual camera driver, installed once.</p>
           <span class="btn btn-disabled btn-full" aria-disabled="true">Coming soon</span>
         </div>
+
         <div class="download-card" data-os="mac">
           <h3>macOS</h3>
           <p class="download-note">Needs BlackHole, installed once, for the virtual microphone.</p>
           <span class="btn btn-disabled btn-full" aria-disabled="true">Coming soon</span>
         </div>
+
         <div class="download-card" data-os="linux">
           <h3>Linux</h3>
           <p class="download-note">Needs the v4l2loopback kernel module. The app can load it for you.</p>
-          <a href="applicationLinux/mobcam_0.1.0_amd64.deb" class="btn btn-primary btn-full">Download .deb (Ubuntu/Debian)</a>
-          <a href="applicationLinux/MobCam-0.1.0-x86_64.AppImage" class="btn btn-ghost btn-full" style="margin-top:10px;">Download AppImage (other distros)</a>
+
+          <a href="https://github.com/RobinKumar5986/Mob-Cam-Web/releases/download/v0.1.0/mobcam_0.1.0_amd64.deb" class="btn btn-primary btn-full">Download .deb (Ubuntu/Debian)</a>
+
+          <a href="https://github.com/RobinKumar5986/Mob-Cam-Web/releases/download/v0.1.0/MobCam-0.1.0-x86_64.AppImage" class="btn btn-ghost btn-full" style="margin-top:10px;">Download AppImage (other distros)</a>
 
           <div class="linux-setup">
             <p class="linux-setup-label">Set up the virtual camera manually</p>
@@ -255,6 +259,7 @@ sudo modprobe v4l2loopback devices=1 video_nr=10 \
           <span class="repo-desc">Python receiver, image and audio pipelines, virtual camera and microphone output.</span>
           <span class="repo-link">github.com/RobinKumar5986/Mob-Cam-Desktop &rarr;</span>
         </a>
+
         <a class="repo-card" href="https://github.com/RobinKumar5986/Mob-Cam" target="_blank" rel="noopener">
           <span class="repo-label">Mobile app</span>
           <span class="repo-name">Mob-Cam</span>
