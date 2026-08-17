@@ -1,2 +1,4 @@
 applicationLinux/*.AppImage
 applicationLinux/*.deb
+applicationMac/
+applicationMac/*.dmg
