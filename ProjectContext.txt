@@ -1,0 +1,259 @@
+================================================================================
+MOB CAM — PROJECT CONTEXT
+================================================================================
+Last updated: 2026-08-18
+Maintainer:   Robin Kumar (@RobinKumar5986)
+
+This file is the single reference for what Mob Cam is, how the pieces fit
+together, and what each repository is responsible for. It is meant to be read
+by a new contributor — or by an AI assistant asked to work on the project —
+before touching any code.
+
+
+--------------------------------------------------------------------------------
+1. WHAT MOB CAM IS
+--------------------------------------------------------------------------------
+
+Mob Cam turns an Android phone into a webcam and microphone for a desktop
+computer. The phone captures camera frames and microphone audio; a desktop
+application receives them, optionally processes them, and republishes them as a
+real virtual camera and virtual microphone at the operating-system level.
+
+Because the output is registered as an actual OS device, any application that
+can list cameras and microphones — Zoom, Google Meet, Microsoft Teams, OBS,
+Discord, browsers — can select Mob Cam with no plugin or integration.
+
+Design principles:
+  * Fully local. No account, no cloud, no upload. All AI inference is on-device.
+  * Latency over throughput. Every stage keeps at most one frame in flight;
+    stale frames are dropped rather than queued.
+  * Movable workload. The user decides whether effects run on the phone or on
+    the desktop, depending on which device has headroom.
+
+
+--------------------------------------------------------------------------------
+2. REPOSITORIES
+--------------------------------------------------------------------------------
+
+  Mob-Cam            Android application (capture + optional on-device effects)
+                     https://github.com/RobinKumar5986/Mob-Cam
+
+  Mob-Cam-Desktop    Desktop application (receiver, pipelines, virtual devices)
+                     https://github.com/RobinKumar5986/Mob-Cam-Desktop
+
+  Mob-Cam-Web        This marketing / download site, served by GitHub Pages
+                     https://github.com/RobinKumar5986/Mob-Cam-Web
+                     Live: https://RobinKumar5986.github.io/Mob-Cam-Web/
+
+
+--------------------------------------------------------------------------------
+3. ARCHITECTURE OVERVIEW
+--------------------------------------------------------------------------------
+
+                                  ┌──────────────────────┐
+                                  │  On-phone effects    │
+                              ┌──▶│  segmentation, blur  │──┐
+                              │   │  (light, low PC CPU) │  │
+  ┌───────────────┐           │   └──────────────────────┘  │   ┌──────────────┐
+  │  PHONE        │           │                             │   │  VIRTUAL     │
+  │  camera + mic │──── choose one branch ──────────────────┼──▶│  DEVICE      │──▶ Zoom
+  │  (capture)    │           │                             │   │  camera+mic  │──▶ Meet
+  └───────────────┘           │   ┌──────────────────────┐  │   │  (OS level)  │──▶ OBS
+                              │   │  On-desktop effects  │  │   └──────────────┘
+                              └──▶│  removal, tracking   │──┘
+                                  │  (heavy, best quality)│
+                                  └──────────────────────┘
+
+The branch is a runtime choice, not a build-time one. When effects run on the
+phone, the desktop receives an already-composited frame and does almost no work.
+When effects run on the desktop, the phone sends raw frames and the desktop runs
+the full pipeline.
+
+
+--------------------------------------------------------------------------------
+4. TRANSPORT
+--------------------------------------------------------------------------------
+
+Two independent connections are used so that audio never queues behind video:
+
+  TCP 4343    video channel — camera frames
+  TCP 4344    audio channel — microphone PCM
+
+Link options:
+  USB         Preferred. Most stable, lowest latency, no network dependency.
+              Requires USB debugging enabled in Android Developer options
+              (adb reverse/forward is used to tunnel the ports).
+  Wi-Fi       Zero setup. Both devices must be on the same local network.
+              The phone runs a small server; the desktop connects to its IP.
+
+Backpressure policy: each stage holds a single-slot buffer. If a consumer is
+slower than the producer, the oldest frame is discarded. Nothing is queued, so
+the picture never drifts behind real time.
+
+
+--------------------------------------------------------------------------------
+5. ANDROID APP — Mob-Cam
+--------------------------------------------------------------------------------
+
+Responsibilities:
+  * Acquire camera frames and microphone audio.
+  * Serve them over the two TCP channels.
+  * Optionally apply effects locally (segmentation, background blur/replace)
+    before transmitting.
+  * Expose user controls:
+      - Start Mob Cam         master stream toggle
+      - Microphone            enable/disable the audio channel
+      - Effects location      phone-side or desktop-side processing
+      - Camera selection      front / rear
+      - Connection mode       USB or Wi-Fi
+
+Notes:
+  * The phone acts as the server; the desktop is the client that connects in.
+  * On-device inference is used for segmentation so nothing leaves the handset.
+
+
+--------------------------------------------------------------------------------
+6. DESKTOP APP — Mob-Cam-Desktop
+--------------------------------------------------------------------------------
+
+Written in Python. Responsibilities:
+
+  Receiver          Connects to the phone's video and audio channels, decodes
+                    incoming frames and PCM.
+
+  Image pipeline    Background removal / replacement / blur, green screen,
+                    AI head lock and face tracking (auto-framing), colour and
+                    orientation correction.
+
+  Audio pipeline    Clean-up and resampling of phone audio, published as a
+                    separate input device so it is independent of video.
+
+  Output layer      Publishes the processed streams as OS-level devices.
+
+Per-platform output support:
+
+  Linux             Virtual camera via the v4l2loopback kernel module.
+                    The app can load the module itself; manual setup:
+                      sudo apt install v4l2loopback-dkms v4l-utils
+                      sudo modprobe v4l2loopback devices=1 video_nr=10 \
+                           card_label='Mob Cam' exclusive_caps=1
+                    Distribution: .deb (Ubuntu/Debian) and AppImage.
+
+  macOS             Streaming, effects and preview all work inside the Mob Cam
+                    window. A system-wide virtual camera is NOT provided —
+                    macOS restricts third-party camera extensions.
+                    Distribution: .dmg.
+
+  Windows           Virtual camera and microphone planned. Build in progress.
+
+
+--------------------------------------------------------------------------------
+7. FEATURE SET
+--------------------------------------------------------------------------------
+
+  1. Camera streaming              Live camera + mic from phone to desktop,
+                                   published as a real OS device.
+  2. Green screen /                On-device segmentation. Replace, blur, or
+     background removal            key out the background.
+  3. AI head lock /                Face tracking keeps the subject centred and
+     face tracking                 correctly framed as they move.
+  4. Virtual avatar                PLANNED. Animated avatar driven by real head
+                                   pose and expression.
+
+Supporting characteristics:
+  * Adaptive processing — move the workload between phone and desktop.
+  * Low, steady latency — single-frame-in-flight, drop-don't-queue.
+  * Cross-platform desktop app.
+  * Fully local; no account required.
+
+
+--------------------------------------------------------------------------------
+8. USER SETUP FLOW
+--------------------------------------------------------------------------------
+
+  Wi-Fi path (no configuration):
+    1. Install the Android app and the desktop app.
+    2. Put both devices on the same network.
+    3. Start Mob Cam on the phone; connect from the desktop.
+    4. Select "Mob Cam" as camera/microphone in the target application.
+
+  USB path (most stable, one-time Android setting):
+    1. Settings → About phone → tap "Build number" 7 times.
+    2. Settings → System → Developer options → enable "USB debugging".
+    3. Connect the cable, tap "Allow" on the phone prompt.
+    4. Start Mob Cam on both devices.
+
+  Reference video for enabling USB debugging:
+    https://www.youtube.com/watch?v=G_Xw3336xLQ
+
+
+--------------------------------------------------------------------------------
+9. THE WEBSITE — Mob-Cam-Web
+--------------------------------------------------------------------------------
+
+Static, no build step, served by GitHub Pages from the repository root.
+
+  index.html            Landing page. Must remain in the repository root.
+  style.css             All styles. CSS custom properties define both themes;
+                        the dark theme is a [data-theme="dark"] override block.
+  script.js             Mobile nav, theme toggle, OS-aware download CTA, and the
+                        architecture diagram (branch switching + packet loop).
+  ProjectContext.txt    This file.
+  README.md             Repository readme.
+  assets/               favicon.png, apple-touch-icon.png, logo.png,
+                        logo-wordmark.png, logo-wordmark-dark.png, og-image.png
+  applicationWindows/   Windows installer drop point.
+  applicationMac/       macOS installer drop point.
+  applicationLinux/     Linux build drop point.
+
+Page sections, in order:
+  Hero → Key features → How it works (architecture tree) → Setup (USB debugging
+  video + steps) → Download → Open source.
+
+Implementation notes worth knowing before editing:
+
+  Theme       An inline script in <head> sets data-theme before first paint, to
+              avoid a flash. With no stored preference it picks light between
+              07:00 and 19:00 local time, dark otherwise. The choice is stored
+              in localStorage under the key "mobcam-theme".
+
+  Logo        Two separate image files are used — logo-wordmark.png for light
+              mode and logo-wordmark-dark.png for dark mode — swapped with CSS
+              display rules. Do NOT reintroduce a
+              `filter: brightness(0) invert(1)` rule: it flattens the wordmark
+              to pure white and destroys the brand colour.
+
+  Diagram     The architecture tree in "How it works" is inline SVG. The moving
+              packet is positioned with requestAnimationFrame using
+              getPointAtLength() on two hidden route paths (one per branch),
+              defined in script.js under ROUTES. If the visible edge geometry in
+              index.html changes, the matching ROUTES string must change too.
+              Auto mode alternates branches after each full pass. The animation
+              is paused when the diagram scrolls out of view or the tab is
+              hidden, and disabled entirely under prefers-reduced-motion.
+
+  Video       The USB-debugging preview uses YouTube's own thumbnail
+              (img.youtube.com/vi/<id>/hqdefault.jpg) and links out. No embedded
+              iframe, so no third-party script or cookie loads on page view.
+
+  Downloads   Release binaries are linked from GitHub Releases on Mob-Cam-Web.
+              Bumping a version means updating the three href values in the
+              download section of index.html and the version pills next to each
+              OS name.
+
+
+--------------------------------------------------------------------------------
+10. RELEASE CHECKLIST (WEBSITE)
+--------------------------------------------------------------------------------
+
+  [ ] Publish the new binaries as a GitHub Release on Mob-Cam-Web.
+  [ ] Update the download hrefs in index.html to the new tag.
+  [ ] Update the version pills (e.g. "v0.1.0") on each download card.
+  [ ] If a platform moves from "coming soon" to shipping, replace the
+      .btn-disabled span with a real .btn-primary anchor and swap the
+      .pill-soon for .pill-ok.
+  [ ] Check both light and dark themes.
+  [ ] Check the layout at 360px, 760px and 1280px wide.
+  [ ] Verify the architecture animation still tracks the drawn edges.
+
+================================================================================
