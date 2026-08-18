@@ -283,6 +283,7 @@ p { margin: 0; }
   font-size: 18px; margin-bottom: 10px;
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
 }
+.kf-card h3 em { font-style: italic; color: var(--accent); }
 .kf-card p { color: var(--ink-soft); font-size: 14.5px; }
 .kf-card-soon { border-style: dashed; }
 

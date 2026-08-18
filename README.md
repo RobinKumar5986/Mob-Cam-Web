@@ -37,7 +37,7 @@ Teams, OBS and every browser just see another webcam.
 
 | | Feature | |
 |---|---|---|
-| 🎥 | **Camera streaming** | Live camera and mic from your phone over USB or Wi-Fi, published as a real OS device |
+| 🎥 | **Camera *and* microphone streaming** | Both captured together and carried on two parallel channels, so audio never queues behind video — published as a real webcam *and* a real microphone |
 | 🟩 | **Green screen & background removal** | On-device segmentation — replace, blur, or key out your background |
 | 🎯 | **AI head lock & face tracking** | Auto-framing keeps you centred as you move |
 | 🧑‍🚀 | **Virtual avatar** | *Coming soon* — an animated avatar driven by your real head movement |
