@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Mob Cam — Turn your phone into your webcam and mic</title>
+
 <meta name="description" content="Mob Cam streams your Android phone's camera and microphone to your desktop over USB or Wi-Fi, and publishes them as a real OS camera and microphone for Zoom, Meet, Teams, OBS, and any browser.">
 
 <meta property="og:title" content="Mob Cam — Turn your phone into your webcam and mic">
 <meta property="og:description" content="Stream your phone's camera and mic to your desktop as a real virtual camera and microphone. Free and open source.">
 <meta property="og:image" content="assets/og-image.png">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
@@ -26,583 +28,814 @@
     try {
       var stored = localStorage.getItem('mobcam-theme');
       var theme;
+
       if (stored === 'light' || stored === 'dark') {
         theme = stored;
       } else {
         var hour = new Date().getHours();
         theme = (hour >= 7 && hour < 19) ? 'light' : 'dark';
       }
+
       document.documentElement.setAttribute('data-theme', theme);
     } catch (e) {
       document.documentElement.setAttribute('data-theme', 'light');
     }
   })();
 </script>
+
 </head>
+
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
+
   <div class="wrap header-inner">
-    <a href="#top" class="brand" aria-label="Mob Cam home">
-      <img src="assets/logo-wordmark.png" alt="Mob Cam" class="brand-mark brand-mark-light">
-      <img src="assets/logo-wordmark-dark.png" alt="" aria-hidden="true" class="brand-mark brand-mark-dark">
+
+    <a href="#top" class="brand">
+      <img src="assets/logo-wordmark.png" alt="Mob Cam" class="brand-mark">
     </a>
 
     <nav class="site-nav" aria-label="Primary">
       <a href="#how-it-works">How it works</a>
       <a href="#features">Features</a>
-      <a href="#setup">Setup</a>
       <a href="#download">Download</a>
+      <a href="#mobile-app">Mobile app</a>
       <a href="#open-source">Open source</a>
     </nav>
 
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+    <button
+      class="theme-toggle"
+      id="themeToggle"
+      type="button"
+      aria-label="Toggle dark mode"
+      aria-pressed="false"
+    >
+
       <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="4.5"/>
         <path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
       </svg>
+
       <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>
       </svg>
+
     </button>
 
-    <a class="btn btn-primary btn-small header-cta" href="#download">Download</a>
+    <a class="btn btn-primary btn-small" href="#download">
+      Download
+    </a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+    <button
+      class="nav-toggle"
+      id="navToggle"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
+
   </div>
 
   <nav class="site-nav-mobile" id="navMobile" aria-label="Mobile">
     <a href="#how-it-works">How it works</a>
     <a href="#features">Features</a>
-    <a href="#setup">Setup</a>
     <a href="#download">Download</a>
+    <a href="#mobile-app">Mobile app</a>
     <a href="#open-source">Open source</a>
   </nav>
+
 </header>
+
 
 <main id="main">
 
-  <!-- ==================== HERO ==================== -->
+  <!-- HERO -->
+
   <section class="hero" id="top">
+
     <div class="wrap hero-inner">
 
       <div class="hero-copy">
-        <p class="eyebrow">Open source &middot; Windows, macOS, Linux</p>
 
-        <h1>Your phone already has a better camera than your laptop.</h1>
+        <p class="eyebrow">
+          Open source &middot; Windows, macOS, Linux
+        </p>
+
+        <h1>
+          Your phone already has a better camera than your laptop.
+        </h1>
 
         <p class="hero-sub">
-          Mob Cam streams your Android phone's camera and microphone to your desktop
+          Mob Cam streams your Android phone's camera and microphone to your desktop,
           and publishes them as a real system camera and microphone. Zoom, Meet, Teams,
           OBS, and every browser just see another webcam.
         </p>
 
         <div class="hero-actions">
+
           <a href="#download" class="btn btn-primary" id="primaryDownload">
             Download for your OS
           </a>
-          <a href="https://github.com/RobinKumar5986/Mob-Cam-Desktop"
-             class="btn btn-ghost" target="_blank" rel="noopener">
+
+          <a
+            href="https://github.com/RobinKumar5986/Mob-Cam-Desktop"
+            class="btn btn-ghost"
+            target="_blank"
+            rel="noopener"
+          >
             View source on GitHub
           </a>
+
         </div>
 
-        <ul class="hero-tags" aria-label="Highlights">
+        <ul class="hero-tags" aria-label="Transport methods">
           <li>USB</li>
           <li>Wi-Fi</li>
-          <li>Camera + mic</li>
-          <li>Background removal</li>
-          <li>Face tracking</li>
-          <li>Runs locally</li>
+          <li>TCP 4343 / 4344</li>
+          <li>Local AI, no cloud</li>
         </ul>
+
       </div>
+
 
       <div class="hero-visual" aria-hidden="true">
+
         <svg viewBox="0 0 480 360" class="signal-diagram" role="img">
+
           <g class="node node-phone">
-            <rect x="34" y="90" width="86" height="176" rx="16" class="device-body"/>
-            <rect x="46" y="110" width="62" height="118" rx="4" class="device-screen"/>
-            <circle cx="77" cy="248" r="5" class="device-btn"/>
+
+            <rect
+              x="34"
+              y="90"
+              width="86"
+              height="176"
+              rx="16"
+              class="device-body"
+            />
+
+            <rect
+              x="46"
+              y="110"
+              width="62"
+              height="118"
+              rx="4"
+              class="device-screen"
+            />
+
+            <circle
+              cx="77"
+              cy="248"
+              r="5"
+              class="device-btn"
+            />
+
           </g>
 
-          <path id="signalPath" class="signal-path"
-                d="M124 178 C 190 178, 190 178, 250 178" />
+
+          <path
+            id="signalPath"
+            class="signal-path"
+            d="M124 178 C 190 178, 190 178, 250 178"
+          />
 
           <circle r="4" class="signal-dot">
-            <animateMotion dur="2.4s" repeatCount="indefinite" rotate="auto">
+
+            <animateMotion
+              dur="2.4s"
+              repeatCount="indefinite"
+              rotate="auto"
+            >
               <mpath href="#signalPath"/>
             </animateMotion>
+
           </circle>
 
+
           <g class="node node-laptop">
-            <rect x="252" y="150" width="150" height="96" rx="8" class="device-body"/>
-            <rect x="264" y="160" width="126" height="70" rx="3" class="device-screen"/>
-            <rect x="238" y="246" width="178" height="12" rx="6" class="device-base"/>
+
+            <rect
+              x="252"
+              y="150"
+              width="150"
+              height="96"
+              rx="8"
+              class="device-body"
+            />
+
+            <rect
+              x="264"
+              y="160"
+              width="126"
+              height="70"
+              rx="3"
+              class="device-screen"
+            />
+
+            <rect
+              x="238"
+              y="246"
+              width="178"
+              height="12"
+              rx="6"
+              class="device-base"
+            />
+
           </g>
 
-          <path class="branch-path" d="M402 190 C 430 190, 430 150, 430 130" />
-          <path class="branch-path" d="M402 210 C 430 210, 430 250, 430 270" />
+
+          <path
+            class="branch-path"
+            d="M402 190 C 430 190, 430 150, 430 130"
+          />
+
+          <path
+            class="branch-path"
+            d="M402 210 C 430 210, 430 250, 430 270"
+          />
+
 
           <g class="badge-node">
-            <rect x="392" y="104" width="76" height="30" rx="15" class="badge-pill"/>
-            <text x="430" y="123" text-anchor="middle" class="badge-text">CAMERA</text>
+
+            <rect
+              x="392"
+              y="104"
+              width="76"
+              height="30"
+              rx="15"
+              class="badge-pill"
+            />
+
+            <text
+              x="430"
+              y="123"
+              text-anchor="middle"
+              class="badge-text"
+            >
+              CAMERA
+            </text>
+
           </g>
 
+
           <g class="badge-node">
-            <rect x="392" y="266" width="76" height="30" rx="15" class="badge-pill"/>
-            <text x="430" y="285" text-anchor="middle" class="badge-text">MIC</text>
+
+            <rect
+              x="392"
+              y="266"
+              width="76"
+              height="30"
+              rx="15"
+              class="badge-pill"
+            />
+
+            <text
+              x="430"
+              y="285"
+              text-anchor="middle"
+              class="badge-text"
+            >
+              MIC
+            </text>
+
           </g>
+
         </svg>
+
       </div>
 
     </div>
+
   </section>
 
 
-  <!-- ==================== KEY FEATURES ==================== -->
-  <section class="section section-alt" id="features">
-    <div class="wrap">
+  <!-- HOW IT WORKS -->
 
-      <p class="eyebrow">Key features</p>
-      <h2>Four things Mob Cam does.</h2>
-      <p class="section-lede">
-        Video and audio are carried in parallel, never one behind the other, and every
-        effect runs on your own hardware. No account, no upload, no cloud step.
-      </p>
-
-      <div class="keyfeature-grid">
-
-        <article class="kf-card">
-          <div class="kf-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M2.5 9A2.5 2.5 0 0 1 5 6.5h1.6L7.8 5h4.4l1.2 1.5H15A2.5 2.5 0 0 1 17.5 9v6A2.5 2.5 0 0 1 15 17.5H5A2.5 2.5 0 0 1 2.5 15Z"/>
-              <circle cx="10" cy="12" r="2.8"/>
-              <rect x="19.4" y="4.6" width="3.2" height="7" rx="1.6"/>
-              <path d="M18 12.4a3 3 0 0 0 6 0M21 15.4v2.6"/>
-            </svg>
-          </div>
-          <h3>Camera <em>and</em> microphone streaming</h3>
-          <p>
-            Both are captured together and sent over two independent connections, so
-            audio never queues behind video. The desktop publishes each one as a real
-            device the OS can see &mdash; a webcam and a microphone, not just a picture.
-          </p>
-        </article>
-
-        <article class="kf-card">
-          <div class="kf-icon kf-icon-green" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 5h16v14H4z"/>
-              <path d="M8.5 15.5a3.5 3.5 0 0 1 7 0"/>
-              <circle cx="12" cy="9.5" r="2.4"/>
-            </svg>
-          </div>
-          <h3>Green screen &amp; background removal</h3>
-          <p>
-            On-device segmentation cuts you out of the room. Replace the background,
-            blur it, or drop in a green screen for your own compositing.
-          </p>
-        </article>
-
-        <article class="kf-card">
-          <div class="kf-icon kf-icon-amber" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/>
-              <circle cx="12" cy="11" r="2.6"/>
-              <path d="M8.6 16.6a4 4 0 0 1 6.8 0"/>
-            </svg>
-          </div>
-          <h3>AI head lock &amp; face tracking</h3>
-          <p>
-            The frame follows you. Face tracking keeps you centred and correctly
-            framed even when you move, so you can prop the phone anywhere.
-          </p>
-        </article>
-
-        <article class="kf-card kf-card-soon">
-          <div class="kf-icon kf-icon-violet" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="8.5" r="4"/>
-              <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
-              <path d="M18.5 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>
-            </svg>
-          </div>
-          <h3>
-            Virtual avatar
-            <span class="pill pill-soon">Coming soon</span>
-          </h3>
-          <p>
-            Show up as an animated avatar driven by your real head movement and
-            expression, for the days you'd rather not be on camera.
-          </p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ==================== HOW IT WORKS / ARCHITECTURE TREE ==================== -->
   <section class="section" id="how-it-works">
+
     <div class="wrap">
 
-      <p class="eyebrow">How it works</p>
-      <h2>One stream, two places it can be processed.</h2>
-      <p class="section-lede">
-        Your phone captures. Then you choose where the heavy work happens &mdash; on the
-        phone, or on the desktop. Either way the result lands as a real camera and
-        microphone at the OS level.
+      <p class="eyebrow">
+        How it works
       </p>
 
-      <div class="arch" id="arch">
+      <h2>
+        One connection, two devices, four steps.
+      </h2>
 
-        <div class="arch-toggle" role="group" aria-label="Processing location">
-          <button type="button" class="arch-btn is-active" data-branch="phone">
-            Process on phone
-          </button>
-          <button type="button" class="arch-btn" data-branch="desktop">
-            Process on desktop
-          </button>
-          <button type="button" class="arch-btn arch-btn-auto is-auto" data-branch="auto" aria-pressed="true">
-            <span class="dot-live" aria-hidden="true"></span> Auto
-          </button>
-        </div>
 
-        <svg viewBox="0 0 900 420" class="arch-svg" id="archSvg" role="img"
-             aria-label="Architecture diagram: phone capture branches to phone-side or desktop-side processing, then to virtual camera and microphone outputs.">
+      <ol class="steps">
 
-          <!-- ---- edges ---- -->
-          <g class="edges">
-            <path class="edge edge-base" d="M150 210 H 250"/>
+        <li class="step">
 
-            <path class="edge edge-phone"   d="M250 210 C 300 210, 300 96, 355 96"/>
-            <path class="edge edge-desktop" d="M250 210 C 300 210, 300 324, 355 324"/>
+          <span class="step-index">
+            01
+          </span>
 
-            <path class="edge edge-phone"   d="M535 96  C 600 96, 600 210, 655 210"/>
-            <path class="edge edge-desktop" d="M535 324 C 600 324, 600 210, 655 210"/>
-          </g>
+          <h3>
+            Connect
+          </h3>
 
-          <!-- ---- travelling packet ---- -->
-          <circle r="5" class="packet" id="packet"/>
+          <p>
+            Plug in over USB or join the same Wi-Fi network.
+            The phone runs a small server; the desktop app connects to it.
+          </p>
 
-          <!-- ---- capture node ---- -->
-          <g class="anode anode-capture">
-            <rect x="20" y="170" width="130" height="80" rx="14"/>
-            <text x="85" y="200" text-anchor="middle" class="anode-title">Phone</text>
-            <text x="85" y="222" text-anchor="middle" class="anode-sub">camera + mic</text>
-            <text x="85" y="240" text-anchor="middle" class="anode-tag">CAPTURE</text>
-          </g>
+        </li>
 
-          <!-- ---- fork label ---- -->
-          <g class="fork-label">
-            <text x="252" y="196" class="anode-tag">choose one</text>
-          </g>
 
-          <!-- ---- phone branch ---- -->
-          <g class="anode anode-branch branch-phone" id="nodePhone">
-            <rect x="355" y="56" width="180" height="80" rx="14"/>
-            <text x="445" y="86" text-anchor="middle" class="anode-title">On-phone effects</text>
-            <text x="445" y="107" text-anchor="middle" class="anode-sub">segmentation, blur</text>
-            <text x="445" y="125" text-anchor="middle" class="anode-tag">LIGHT · LOW CPU ON PC</text>
-          </g>
+        <li class="step">
 
-          <!-- ---- desktop branch ---- -->
-          <g class="anode anode-branch branch-desktop" id="nodeDesktop">
-            <rect x="355" y="284" width="180" height="80" rx="14"/>
-            <text x="445" y="314" text-anchor="middle" class="anode-title">On-desktop effects</text>
-            <text x="445" y="335" text-anchor="middle" class="anode-sub">removal, tracking</text>
-            <text x="445" y="353" text-anchor="middle" class="anode-tag">HEAVY · BEST QUALITY</text>
-          </g>
+          <span class="step-index">
+            02
+          </span>
 
-          <!-- ---- output node ---- -->
-          <g class="anode anode-output">
-            <rect x="655" y="170" width="150" height="80" rx="14"/>
-            <text x="730" y="200" text-anchor="middle" class="anode-title">Virtual device</text>
-            <text x="730" y="222" text-anchor="middle" class="anode-sub">camera + mic</text>
-            <text x="730" y="240" text-anchor="middle" class="anode-tag">OS LEVEL</text>
-          </g>
+          <h3>
+            Stream
+          </h3>
 
-          <!-- ---- consumers ---- -->
-          <g class="consumers">
-            <path class="edge edge-base" d="M805 210 H 845"/>
-            <text x="850" y="192" class="consumer-text">Zoom</text>
-            <text x="850" y="214" class="consumer-text">Meet</text>
-            <text x="850" y="236" class="consumer-text">OBS</text>
-          </g>
-        </svg>
+          <p>
+            Camera frames and microphone audio travel over two independent
+            connections, so audio never waits behind video.
+          </p>
 
-        <p class="arch-caption" id="archCaption">
-          Phone handles the effects &mdash; lighter on your computer, great for older laptops.
-        </p>
-      </div>
+        </li>
+
+
+        <li class="step">
+
+          <span class="step-index">
+            03
+          </span>
+
+          <h3>
+            Process
+          </h3>
+
+          <p>
+            Choose where the work happens: light effects on the phone,
+            or send raw frames and let the desktop handle background removal,
+            blur, and tracking.
+          </p>
+
+        </li>
+
+
+        <li class="step">
+
+          <span class="step-index">
+            04
+          </span>
+
+          <h3>
+            Appear
+          </h3>
+
+          <p>
+            Mob Cam publishes the result as a real camera and microphone
+            at the OS level. Any app that lists devices can pick them up.
+          </p>
+
+        </li>
+
+      </ol>
+
     </div>
+
   </section>
 
 
-  <!-- ==================== SETUP / VIDEO ==================== -->
-  <section class="section section-alt" id="setup">
+  <!-- FEATURES -->
+
+  <section class="section section-alt" id="features">
+
     <div class="wrap">
 
-      <p class="eyebrow">Setup</p>
-      <h2>Connecting over USB takes one Android setting.</h2>
-      <p class="section-lede">
-        USB gives the most stable connection. It needs USB debugging turned on in
-        Developer options &mdash; a one-time toggle. If you'd rather not, Wi-Fi works
-        with no setup at all.
+      <p class="eyebrow">
+        Features
       </p>
 
-      <div class="setup-grid">
+      <h2>
+        Built for a stable call, not a tech demo.
+      </h2>
 
-        <div class="video-card">
-          <a class="video-thumb"
-             id="usbVideo"
-             href="https://www.youtube.com/watch?v=G_Xw3336xLQ"
-             target="_blank" rel="noopener"
-             aria-label="Play video: how to enable USB debugging on Android">
-            <img src="https://img.youtube.com/vi/G_Xw3336xLQ/hqdefault.jpg"
-                 alt="" loading="lazy" width="640" height="360">
-            <span class="video-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </span>
-          </a>
-          <div class="video-meta">
-            <p class="video-title">How to enable USB debugging</p>
-            <p class="video-sub">Watch on YouTube &middot; opens in a new tab</p>
-          </div>
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+
+          <h3>
+            Adaptive processing
+          </h3>
+
+          <p>
+            Switch background and tracking work between the phone and
+            the desktop, depending on which one has the room to spare.
+          </p>
+
         </div>
 
-        <ol class="setup-steps">
-          <li>
-            <span class="setup-num">1</span>
-            <div>
-              <h3>Enable Developer options</h3>
-              <p>Settings &rarr; About phone &rarr; tap <strong>Build number</strong> seven times.</p>
-            </div>
-          </li>
-          <li>
-            <span class="setup-num">2</span>
-            <div>
-              <h3>Turn on USB debugging</h3>
-              <p>Settings &rarr; System &rarr; Developer options &rarr; <strong>USB debugging</strong>.</p>
-            </div>
-          </li>
-          <li>
-            <span class="setup-num">3</span>
-            <div>
-              <h3>Plug in and allow</h3>
-              <p>Connect the cable and tap <strong>Allow</strong> on the phone's prompt.</p>
-            </div>
-          </li>
-          <li>
-            <span class="setup-num">4</span>
-            <div>
-              <h3>Start Mob Cam</h3>
-              <p>Open the app on both devices and hit <strong>Start Mob Cam</strong>.</p>
-            </div>
-          </li>
-        </ol>
+
+        <div class="feature-card">
+
+          <h3>
+            Background replace and blur
+          </h3>
+
+          <p>
+            Swap your background or blur it using on-device segmentation,
+            with no footage leaving your machine.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <h3>
+            A real virtual microphone
+          </h3>
+
+          <p>
+            Phone audio is cleaned up and exposed as an actual input device,
+            separate from the video connection.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <h3>
+            Low, steady latency
+          </h3>
+
+          <p>
+            Every stage keeps at most one frame in flight. Old data is dropped,
+            never queued, so the picture stays current.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <h3>
+            Cross-platform desktop app
+          </h3>
+
+          <p>
+            One app, built for Windows, macOS, and Linux, talking to the same
+            camera device layer each OS already provides.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <h3>
+            Fully local
+          </h3>
+
+          <p>
+            Segmentation and face tracking run on-device. Nothing is uploaded,
+            and nothing needs an account.
+          </p>
+
+        </div>
 
       </div>
+
     </div>
+
   </section>
 
 
-  <!-- ==================== DOWNLOAD ==================== -->
+  <!-- DOWNLOAD -->
+
   <section class="section" id="download">
+
     <div class="wrap">
 
-      <p class="eyebrow">Download</p>
-      <h2>Get the desktop app.</h2>
-      <p class="section-lede">
-        Free and open source. Pair it with the Android app to start streaming.
+      <p class="eyebrow">
+        Download
       </p>
+
+      <h2>
+        Get the desktop app.
+      </h2>
+
+      <p class="section-lede">
+        Windows, macOS, and Linux builds are available today.
+        On macOS, Mob Cam can be used for live streaming and other features,
+        but a virtual camera is not available.
+      </p>
+
 
       <div class="download-grid">
 
-        <!-- Windows -->
-        <article class="download-card" data-os="windows">
-          <div class="dl-head">
-            <span class="dl-os">
-              <svg class="dl-glyph" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 6.2l7.5-1v7.3H3zM11.6 5.05L21 3.7v8.8h-9.4zM3 13.6h7.5v7.2L3 19.8zM11.6 13.6H21v8.7l-9.4-1.3z"/>
-              </svg>
-              <h3>Windows</h3>
-            </span>
-            <span class="pill pill-soon">Coming soon</span>
-          </div>
 
-          <p class="dl-desc">
-            Virtual camera and microphone, installed by a signed setup package.
+        <!-- WINDOWS -->
+
+        <div class="download-card" data-os="windows">
+
+          <h3>
+            Windows
+          </h3>
+
+          <p class="download-note">
+            Download the Mob Cam desktop app for Windows and stream your
+            phone's camera and microphone directly to your PC.
           </p>
 
-          <ul class="dl-facts">
-            <li>Windows 10 &amp; 11</li>
-            <li>Virtual camera &amp; mic</li>
-            <li>USB and Wi-Fi</li>
-          </ul>
+          <a
+            href="https://github.com/RobinKumar5986/Mob-Cam-Web/releases/download/v0.1.0/MobCam-Setup-0.1.0.exe"
+            class="btn btn-primary btn-full"
+          >
+            Download for Windows
+          </a>
 
-          <span class="btn btn-disabled btn-full" aria-disabled="true">Coming soon</span>
-        </article>
+        </div>
 
 
-        <!-- macOS -->
-        <article class="download-card" data-os="mac">
-          <div class="dl-head">
-            <span class="dl-os">
-              <svg class="dl-glyph" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M16.2 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.6.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.4-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 3 2.3 1.2 0 1.6-.8 3.1-.8s1.9.8 3.1.7c1.3 0 2.1-1.1 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.7-3.5zM13.9 5.3c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1 0 2.2-.6 2.8-1.3z"/>
-              </svg>
-              <h3>macOS</h3>
-            </span>
-            <span class="pill pill-ok">v0.1.0</span>
-          </div>
+        <!-- MACOS -->
 
-          <p class="dl-desc">
-            Full streaming and effects in the Mob Cam window. macOS does not permit a
-            system-wide virtual camera.
+        <div class="download-card" data-os="mac">
+
+          <h3>
+            macOS
+          </h3>
+
+          <p class="download-note">
+            macOS does not allow Mob Cam to provide a virtual camera.
+            You can still use the Mob Cam window for live streaming and
+            other features.
           </p>
 
-          <ul class="dl-facts">
-            <li>Apple silicon &amp; Intel</li>
-            <li>No virtual camera</li>
-            <li>USB and Wi-Fi</li>
-          </ul>
+          <a
+            href="https://github.com/RobinKumar5986/Mob-Cam-Web/releases/download/v0.1.0/MobCam-0.1.0.dmg"
+            class="btn btn-primary btn-full"
+          >
+            Download for macOS
+          </a>
 
-          <a href="https://github.com/RobinKumar5986/Mob-Cam-Web/releases/download/v0.1.0/MobCam-0.1.0.dmg"
-             class="btn btn-primary btn-full">Download .dmg</a>
-        </article>
+        </div>
 
 
-        <!-- Linux -->
-        <article class="download-card" data-os="linux">
-          <div class="dl-head">
-            <span class="dl-os">
-              <svg class="dl-glyph" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2c2.5 0 3.6 2 3.5 4.6-.1 1.9.6 2.7 1.6 4.4 1.1 1.8 2.4 3.5 2.4 5.4 0 2.2-1.6 3.4-3 3.2-1-.2-1.3-.9-2.6-.9h-3.8c-1.3 0-1.6.7-2.6.9-1.4.2-3-1-3-3.2 0-1.9 1.3-3.6 2.4-5.4 1-1.7 1.7-2.5 1.6-4.4C8.4 4 9.5 2 12 2z"/>
-                <circle cx="10.2" cy="7" r="1"/>
-                <circle cx="13.8" cy="7" r="1"/>
-              </svg>
-              <h3>Linux</h3>
-            </span>
-            <span class="pill pill-ok">v0.1.0</span>
-          </div>
+        <!-- LINUX -->
 
-          <p class="dl-desc">
-            Full virtual camera support through the v4l2loopback kernel module, which
-            the app can load for you.
+        <div class="download-card" data-os="linux">
+
+          <h3>
+            Linux
+          </h3>
+
+          <p class="download-note">
+            Needs the v4l2loopback kernel module.
+            The app can load it for you.
           </p>
 
-          <ul class="dl-facts">
-            <li>x86_64</li>
-            <li>Virtual camera &amp; mic</li>
-            <li>.deb and AppImage</li>
-          </ul>
 
-          <a href="https://github.com/RobinKumar5986/Mob-Cam-Web/releases/download/v0.1.0/mobcam_0.1.0_amd64.deb"
-             class="btn btn-primary btn-full">Download .deb</a>
+          <a
+            href="https://github.com/RobinKumar5986/Mob-Cam-Web/releases/download/v0.1.0/mobcam_0.1.0_amd64.deb"
+            class="btn btn-primary btn-full"
+          >
+            Download .deb (Ubuntu/Debian)
+          </a>
 
-          <a href="https://github.com/RobinKumar5986/Mob-Cam-Web/releases/download/v0.1.0/MobCam-0.1.0-x86_64.AppImage"
-             class="btn btn-ghost btn-full dl-alt">Download AppImage</a>
 
-          <details class="dl-details">
-            <summary>Set up the virtual camera manually</summary>
-            <p class="dl-details-copy">
-              Only needed if the app can't load the module itself.
+          <a
+            href="https://github.com/RobinKumar5986/Mob-Cam-Web/releases/download/v0.1.0/MobCam-0.1.0-x86_64.AppImage"
+            class="btn btn-ghost btn-full"
+            style="margin-top:10px;"
+          >
+            Download AppImage (other distros)
+          </a>
+
+
+          <div class="linux-setup">
+
+            <p class="linux-setup-label">
+              Set up the virtual camera manually
             </p>
+
+            <p class="linux-setup-copy">
+              Only needed if you want Mob Cam to appear as a selectable
+              camera device (e.g. in Zoom or OBS). Skip this and Mob Cam
+              still works fine in its own window.
+            </p>
+
             <pre class="code-block"><code>sudo apt install v4l2loopback-dkms v4l-utils
 sudo modprobe v4l2loopback devices=1 video_nr=10 \
      card_label='Mob Cam' exclusive_caps=1</code></pre>
-          </details>
-        </article>
 
-      </div>
+          </div>
 
-      <div class="android-strip">
-        <div>
-          <h3>You'll also need the Android app</h3>
-          <p>
-            It captures the camera and mic, applies effects when you want the work done
-            on the phone, and streams to your desktop.
-          </p>
         </div>
-        <div class="android-actions">
-          <span class="btn btn-disabled" aria-disabled="true">Google Play — soon</span>
-          <a href="https://github.com/RobinKumar5986/Mob-Cam"
-             class="btn btn-ghost" target="_blank" rel="noopener">Source on GitHub</a>
-        </div>
+
       </div>
 
     </div>
+
   </section>
 
 
-  <!-- ==================== OPEN SOURCE ==================== -->
-  <section class="section section-alt" id="open-source">
+  <!-- MOBILE APP -->
+
+  <section class="section section-alt" id="mobile-app">
+
+    <div class="wrap mobile-inner">
+
+      <div>
+
+        <p class="eyebrow">
+          Mobile app
+        </p>
+
+        <h2>
+          The Android app does the capturing.
+        </h2>
+
+        <p class="section-lede">
+          It reads the camera and microphone, applies effects when you'd
+          rather keep the work on the phone, and streams to whichever
+          desktop you point it at. A Start Mob Cam toggle turns the stream
+          on, and separate toggles control the mic and where effects are applied.
+        </p>
+
+
+        <div class="hero-actions">
+
+          <span
+            class="btn btn-disabled"
+            aria-disabled="true"
+          >
+            Get it on Google Play — coming soon
+          </span>
+
+
+          <a
+            href="https://github.com/RobinKumar5986/Mob-Cam"
+            class="btn btn-ghost"
+            target="_blank"
+            rel="noopener"
+          >
+            Get the source on GitHub
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- OPEN SOURCE -->
+
+  <section class="section" id="open-source">
+
     <div class="wrap">
 
-      <p class="eyebrow">Open source</p>
-      <h2>Read the code, or send a pull request.</h2>
-      <p class="section-lede">
-        Mob Cam is split across two repositories. Issues and contributions are welcome
-        on both.
+      <p class="eyebrow">
+        Open source
       </p>
+
+      <h2>
+        Read the code, or send a pull request.
+      </h2>
+
+      <p class="section-lede">
+        Mob Cam is split across two repositories.
+        Issues and contributions are welcome on both.
+      </p>
+
 
       <div class="repo-grid">
 
-        <a class="repo-card" href="https://github.com/RobinKumar5986/Mob-Cam-Desktop"
-           target="_blank" rel="noopener">
-          <span class="repo-label">Desktop app</span>
-          <span class="repo-name">Mob-Cam-Desktop</span>
-          <span class="repo-desc">
-            Python receiver, image and audio pipelines, virtual camera and microphone
-            output.
+
+        <a
+          class="repo-card"
+          href="https://github.com/RobinKumar5986/Mob-Cam-Desktop"
+          target="_blank"
+          rel="noopener"
+        >
+
+          <span class="repo-label">
+            Desktop app
           </span>
-          <span class="repo-link">github.com/RobinKumar5986/Mob-Cam-Desktop &rarr;</span>
+
+          <span class="repo-name">
+            Mob-Cam-Desktop
+          </span>
+
+          <span class="repo-desc">
+            Python receiver, image and audio pipelines,
+            virtual camera and microphone output.
+          </span>
+
+          <span class="repo-link">
+            github.com/RobinKumar5986/Mob-Cam-Desktop &rarr;
+          </span>
+
         </a>
 
-        <a class="repo-card" href="https://github.com/RobinKumar5986/Mob-Cam"
-           target="_blank" rel="noopener">
-          <span class="repo-label">Mobile app</span>
-          <span class="repo-name">Mob-Cam</span>
-          <span class="repo-desc">
-            Android app that captures camera and mic, applies effects, and streams to
-            the desktop.
+
+        <a
+          class="repo-card"
+          href="https://github.com/RobinKumar5986/Mob-Cam"
+          target="_blank"
+          rel="noopener"
+        >
+
+          <span class="repo-label">
+            Mobile app
           </span>
-          <span class="repo-link">github.com/RobinKumar5986/Mob-Cam &rarr;</span>
+
+          <span class="repo-name">
+            Mob-Cam
+          </span>
+
+          <span class="repo-desc">
+            Android app that captures camera and mic,
+            applies effects, and streams to the desktop.
+          </span>
+
+          <span class="repo-link">
+            github.com/RobinKumar5986/Mob-Cam &rarr;
+          </span>
+
         </a>
 
       </div>
+
     </div>
+
   </section>
 
 </main>
 
 
+<!-- FOOTER -->
+
 <footer class="site-footer">
+
   <div class="wrap footer-inner">
 
-    <a href="#top" class="brand" aria-label="Mob Cam home">
-      <img src="assets/logo-wordmark.png" alt="Mob Cam" class="footer-mark brand-mark-light">
-      <img src="assets/logo-wordmark-dark.png" alt="" aria-hidden="true" class="footer-mark brand-mark-dark">
-    </a>
+    <img
+      src="assets/logo-wordmark.png"
+      alt="Mob Cam"
+      class="footer-mark"
+    />
+
 
     <nav class="footer-nav" aria-label="Footer">
-      <a href="#how-it-works">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#setup">Setup</a>
-      <a href="#download">Download</a>
-      <a href="https://github.com/RobinKumar5986/Mob-Cam-Desktop" target="_blank" rel="noopener">Desktop repo</a>
-      <a href="https://github.com/RobinKumar5986/Mob-Cam" target="_blank" rel="noopener">Mobile repo</a>
+
+      <a href="#how-it-works">
+        How it works
+      </a>
+
+      <a href="#features">
+        Features
+      </a>
+
+      <a href="#download">
+        Download
+      </a>
+
+      <a
+        href="https://github.com/RobinKumar5986/Mob-Cam-Desktop"
+        target="_blank"
+        rel="noopener"
+      >
+        Desktop repo
+      </a>
+
+      <a
+        href="https://github.com/RobinKumar5986/Mob-Cam"
+        target="_blank"
+        rel="noopener"
+      >
+        Mobile repo
+      </a>
+
     </nav>
 
-    <p class="footer-note">Open source. See each repository for its license.</p>
+
+    <p class="footer-note">
+      Open source. See each repository for its license.
+    </p>
 
   </div>
+
 </footer>
+
 
 <script src="script.js"></script>
 
